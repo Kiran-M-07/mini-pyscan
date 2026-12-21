@@ -1,0 +1,6 @@
+- id: mpyscan
+  name: mpyscan (partial)
+  entry: mpyscan --type partial --folder .
+  language: python
+  pass_filenames: false
+  always_run: true

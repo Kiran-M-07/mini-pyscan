@@ -1,0 +1,25 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mini-pyscan"
+version = "0.1.0"
+description = "Local secret, ignore-file and SQL-string scanner for Python repos"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+dependencies = [
+  "bandit>=1.8,<2",
+  "pre-commit>=4,<5",
+  "pre-commit-hooks>=5,<7",
+  "detect-secrets>=1.5,<2",
+  "PyYAML>=6,<7",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "build", "twine"]
+
+[project.scripts]
+mpyscan = "mini_pyscan.cli:main"
