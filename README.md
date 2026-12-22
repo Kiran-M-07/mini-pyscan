@@ -2,14 +2,29 @@
 
 Local scanner for Python repos. Results are printed to the terminal; no reports or logs are saved.
 
+## Requirements
+
+- Python 3.10+ and git
+- TruffleHog 3.x on your PATH (macOS: `brew install trufflehog`)
+- pipx (macOS: `brew install pipx`, then `pipx ensurepath`)
+
+## Install
+
 ```bash
-pipx install mini-pyscan
-mpyscan --type partial --folder .   # ignore files + pre-commit leak hooks
+pipx install "git+https://github.com/Kiran-M-07/mini-pyscan.git"
+```
+
+## Use
+
+```bash
+cd /path/to/your/project
+mpyscan --type partial --folder .   # ignore files + leak hooks
 mpyscan --type full --folder .      # adds SQL-string and TruffleHog checks
 ```
 
-Requires Python 3.10+, git and TruffleHog 3.x on your PATH (macOS: `brew install trufflehog`).
 TruffleHog reports only secrets it has verified as live, by sending them to their provider.
+
+## Options
 
 | Option | Default | Purpose |
 | --- | --- | --- |
@@ -25,7 +40,7 @@ Exit codes: `0` passed, `1` blocking findings, `2` usage error or a check did no
 
 ```yaml
 repos:
-  - repo: https://github.com/YOUR_USERNAME/mini-pyscan
+  - repo: https://github.com/Kiran-M-07/mini-pyscan
     rev: v0.1.0
     hooks:
       - id: mpyscan
